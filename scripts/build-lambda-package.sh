@@ -26,12 +26,16 @@ mkdir -p layer/python
 
 echo "Installing dependencies..."
 python${PYTHON_VERSION} -m pip install --upgrade pip
-pip${PYTHON_VERSION} install \
+# Through the interpreter, so it works where no pipX.Y command is on PATH.
+python${PYTHON_VERSION} -m pip install \
   -r requirements-lambda.txt \
   --no-cache-dir \
   --no-compile \
   --upgrade \
   --target layer/python
+
+# Copy the sipap_common package itself into the layer (as the CI workflow does)
+cp -r src/sipap_common layer/python/
 
 # Clean up unnecessary files
 echo "Cleaning up unnecessary files..."
