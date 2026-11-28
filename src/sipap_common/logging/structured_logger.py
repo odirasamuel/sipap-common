@@ -10,6 +10,8 @@ from contextvars import ContextVar
 from datetime import UTC, datetime
 from typing import Any
 
+from sipap_common.logging.redaction import mask_phone_numbers
+
 # ContextVar storage for log context (thread-safe and async-safe)
 _log_context: ContextVar[dict[str, Any]] = ContextVar("log_context", default={})
 
@@ -47,7 +49,9 @@ class JSONFormatter(logging.Formatter):
         if record.exc_info:
             log_data["exception"] = self.formatException(record.exc_info)
 
-        return json.dumps(log_data)
+        # Phone numbers are cut to their last four digits wherever they appear
+        # (message, context, extra fields, exception text).
+        return mask_phone_numbers(json.dumps(log_data, default=str))
 
 
 class ContextFilter(logging.Filter):
