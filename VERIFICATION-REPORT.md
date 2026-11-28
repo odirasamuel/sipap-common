@@ -277,3 +277,15 @@ The package is **production-ready** for Valo development. The 9% coverage gap is
 **Verified By:** Claude Sonnet 4.5  
 **Verification Date:** 2026-07-05  
 **Report Version:** 1.0
+
+---
+
+## Phone-number masking and layer build script (2026-11-28)
+
+**Status: PASSED.** Unit tests 331 passed; packaging tests 10 passed (the two that failed on `main` now pass); mypy strict 0 errors; ruff clean.
+
+| Change | Verified by |
+|---|---|
+| `mask_phone_numbers`, `MaskingFormatter`, `install_phone_masking` | 15 table-driven tests: numbers after `+`, `whatsapp:+` and `%2B` cut to the last four digits; ids, dates, odds, prices and short `+` numbers untouched; arguments, exception text, JSON context and extra fields masked; installing twice wraps once |
+| `scripts/build-lambda-package.sh` matches CI | pip called through the interpreter; `sipap_common` copied into the layer |
+| Released | layer version 22 on both data-tool Lambdas; no errors |
